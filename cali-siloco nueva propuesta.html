@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cali Siloco | Funk Darwin & Su Orquesta</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=Raleway:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFA500;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --white: #f5f0e8;
+    --yellow: #FFE000;
+    --red: #CC0000;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── LOGO 3D ANIMADO ── */
+  .logo-3d {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.2rem, 7vw, 5rem);
+    letter-spacing: 0.08em;
+    background: linear-gradient(135deg, #ffe259 0%, #ffa751 30%, #fff 55%, #ffa751 70%, #ffe259 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(2px 4px 0px rgba(0,0,0,0.9)) drop-shadow(0 0 20px rgba(255,180,0,0.6));
+    animation: logo3d 3s ease-in-out infinite alternate, shimmer 2s linear infinite;
+    background-size: 200% auto;
+    transform-style: preserve-3d;
+    display: inline-block;
+    text-transform: uppercase;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes logo3d {
+    0% {
+      text-shadow: 1px 1px 0 #b8860b, 2px 2px 0 #a0760a, 3px 3px 0 #8a6509, 4px 4px 8px rgba(0,0,0,0.8);
+      transform: perspective(300px) rotateX(0deg) rotateY(-3deg);
+    }
+    100% {
+      text-shadow: -1px 1px 0 #b8860b, -2px 2px 0 #a0760a, -3px 3px 0 #8a6509, -4px 4px 8px rgba(0,0,0,0.8);
+      transform: perspective(300px) rotateX(2deg) rotateY(3deg);
+    }
+  }
+
+  .logo-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(0.7rem, 2vw, 1rem);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.85;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0));
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo { text-decoration: none; }
+  .nav-logo .logo-3d { font-size: clamp(1.2rem, 3vw, 2rem); }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 60%, rgba(255,180,0,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse at 20% 80%, rgba(200,0,0,0.08) 0%, transparent 50%),
+      #0a0a0a;
+  }
+
+  /* Partículas de fondo */
+  .particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: float-particle linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float-particle {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+  }
+
+  .hero-photo-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .hero-photo {
+    width: 100%;
+    max-width: 900px;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    opacity: 0.35;
+    mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,0.6) 20%, rgba(0,0,0,0.9) 50%, rgba(0,0,0,0.5) 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,0.6) 20%, rgba(0,0,0,0.9) 50%, rgba(0,0,0,0.5) 80%, transparent 100%);
+  }
+
+  /* Líneas decorativas */
+  .deco-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .deco-lines::before, .deco-lines::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    animation: pulse-line 3s ease-in-out infinite;
+  }
+
+  .deco-lines::before { height: 200px; top: 0; animation-delay: 0s; }
+  .deco-lines::after { height: 150px; bottom: 0; animation-delay: 1.5s; }
+
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.7; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+  }
+
+  .hero-tag {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards 0.3s;
+  }
+
+  .hero-title {
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards 0.6s;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subtitle {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    color: var(--white);
+    letter-spacing: 0.2em;
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards 0.9s;
+    margin-bottom: 1.5rem;
+  }
+
+  .gold-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1rem auto;
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards 1.1s;
+  }
+
+  .hero-desc {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: rgba(245,240,232,0.75);
+    max-width: 520px;
+    line-height: 1.8;
+    margin: 0 auto 2rem;
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards 1.3s;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards 1.5s;
+  }
+
+  .btn-gold {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.9rem 2.2rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--black);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255,180,0,0.4);
+    background: linear-gradient(135deg, #fff4a0, var(--gold));
+  }
+
+  .btn-outline {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.9rem 2.2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-outline:hover {
+    background: rgba(255,180,0,0.1);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.5;
+    animation: fadeInUp 1s forwards 2s;
+  }
+
+  .scroll-hint span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg);
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(6px); }
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 5rem 1.5rem; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2rem, 6vw, 4rem);
+    letter-spacing: 0.06em;
+    line-height: 1;
+    background: linear-gradient(135deg, #ffe259, #ffa751);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── BIO / TRAYECTORIA ── */
+  #bio {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #bio::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,180,0,0.05), transparent 70%);
+    pointer-events: none;
+  }
+
+  .bio-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .bio-photo-wrap {
+    position: relative;
+  }
+
+  .bio-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+
+  .bio-photo-frame {
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    background: linear-gradient(var(--dark), var(--dark)) padding-box,
+                linear-gradient(135deg, var(--gold), transparent, var(--gold2)) border-box;
+    pointer-events: none;
+  }
+
+  .bio-photo-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -10px; right: -10px;
+    width: 60%; height: 60%;
+    border-bottom: 3px solid var(--gold);
+    border-right: 3px solid var(--gold);
+    pointer-events: none;
+  }
+
+  .bio-content h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .bio-role {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.5rem;
+  }
+
+  .bio-text {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.8);
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .bio-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    background: rgba(255,180,0,0.04);
+    border-left: 3px solid var(--gold);
+  }
+
+  .highlight-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .highlight-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: rgba(245,240,232,0.75);
+  }
+
+  .highlight-text strong {
+    color: var(--gold);
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  /* ── GALERÍA ── */
+  #galeria {
+    background: var(--black);
+    position: relative;
+  }
+
+  .gallery-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 4/5;
+  }
+
+  .gallery-item:first-child {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.6s ease;
+  }
+
+  .gallery-item:hover img { transform: scale(1.06); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── MUSICA / EXITOS ── */
+  #musica {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #musica::before {
+    content: '';
+    position: absolute;
+    left: -200px; bottom: -200px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,0,0,0.06), transparent 70%);
+    pointer-events: none;
+  }
+
+  .tracks-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .track-card {
+    padding: 1.8rem;
+    border: 1px solid rgba(255,180,0,0.15);
+    background: rgba(255,255,255,0.02);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .track-card:hover {
+    border-color: rgba(255,180,0,0.5);
+    transform: translateY(-4px);
+    background: rgba(255,180,0,0.04);
+  }
+
+  .track-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--gold), var(--gold2));
+  }
+
+  .track-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    color: rgba(255,180,0,0.1);
+    position: absolute;
+    top: 0.5rem; right: 1rem;
+    line-height: 1;
+  }
+
+  .track-artist {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .track-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .track-desc {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.6;
+  }
+
+  /* ── CONTACTO ── */
+  #contacto {
+    background: var(--black);
+    position: relative;
+  }
+
+  .contact-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .contact-info h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  }
+
+  .contact-detail {
+    flex: 1;
+  }
+
+  .contact-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  .contact-value a {
+    color: var(--gold);
+    text-decoration: none;
+    display: block;
+    transition: color 0.2s, transform 0.2s;
+    font-size: 0.95rem;
+  }
+
+  .contact-value a:hover {
+    color: #fff;
+    transform: translateX(4px);
+  }
+
+  /* Redes */
+  .social-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .social-section h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    text-decoration: none;
+    transition: all 0.3s;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .social-link:hover {
+    border-color: var(--gold);
+    background: rgba(255,180,0,0.06);
+    transform: translateX(6px);
+  }
+
+  .social-link-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.3rem;
+  }
+
+  .social-link-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .social-link-handle {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    display: block;
+  }
+
+  .social-link-arrow {
+    margin-left: auto;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+
+  /* Map / CTA strip */
+  .cta-strip {
+    background: linear-gradient(135deg, rgba(255,180,0,0.1), rgba(200,0,0,0.05));
+    border-top: 1px solid rgba(255,180,0,0.2);
+    border-bottom: 1px solid rgba(255,180,0,0.2);
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .cta-strip h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+  }
+
+  .cta-strip p {
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid rgba(255,180,0,0.15);
+  }
+
+  .footer-logo { margin-bottom: 1rem; }
+  .footer-logo .logo-3d { font-size: 2rem; }
+
+  .footer-text {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em;
+    font-family: 'Oswald', sans-serif;
+  }
+
+  .footer-text a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ── FLOATING WHATSAPP ── */
+  .wa-float {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 999;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    text-decoration: none;
+    animation: wa-pulse 2s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+
+  .wa-float:hover { transform: scale(1.1); }
+
+  @keyframes wa-pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 4px 35px rgba(37,211,102,0.8), 0 0 0 8px rgba(37,211,102,0.1); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.2rem; }
+
+    .nav-links {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.97);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      z-index: 999;
+    }
+
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 1.4rem; letter-spacing: 0.2em; }
+
+    .hamburger { display: flex; z-index: 1001; position: relative; }
+
+    .bio-grid { grid-template-columns: 1fr; }
+    .bio-photo-wrap { max-width: 320px; margin: 0 auto; }
+    .bio-photo-wrap::after { display: none; }
+
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: span 2; }
+
+    .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:first-child { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/573226281608" target="_blank" rel="noopener" class="wa-float" title="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="logo-3d">Cali Siloco</div>
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#bio" onclick="closeMenu()">Artista</a></li>
+    <li><a href="#galeria" onclick="closeMenu()">Galería</a></li>
+    <li><a href="#musica" onclick="closeMenu()">Música</a></li>
+    <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+  <div class="deco-lines"></div>
+
+  <div class="hero-photo-wrap">
+    <img src="/mnt/user-data/uploads/4.jpeg" alt="Cali Siloco Orquesta" class="hero-photo">
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-tag">Orquesta Profesional de Cali · Salsa · Tropical</p>
+    <div class="hero-title">
+      <div class="logo-3d" style="font-size:clamp(3.5rem,12vw,9rem);">Cali Siloco</div>
+    </div>
+    <p class="hero-subtitle">Funk Darwin & Su Orquesta</p>
+    <div class="gold-divider"></div>
+    <p class="hero-desc">
+      La potencia musical de Cali hecha ritmo, sabor y elegancia. Salsa, tropical y la vibra incomparable del Valle del Cauca.
+    </p>
+    <div class="hero-cta">
+      <a href="#contacto" class="btn-gold">Contrataciones</a>
+      <a href="#musica" class="btn-outline">Nuestra Música</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Descubrir</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="section-header">
+    <p class="section-eyebrow">Director & Cantante</p>
+    <h2 class="section-title">Funk Darwin</h2>
+  </div>
+  <div class="bio-grid">
+    <div class="bio-photo-wrap">
+      <img src="/mnt/user-data/uploads/b.jpeg" alt="Funk Darwin" class="bio-photo">
+      <div class="bio-photo-frame"></div>
+    </div>
+    <div class="bio-content">
+      <h2>Una Voz, Una Historia</h2>
+      <p class="bio-role">Director · Vocalista · Arreglista</p>
+      <p class="bio-text">
+        Funk Darwin es uno de los cantantes más versátiles de la escena salsera del Valle del Cauca. Con años de trayectoria en tarimas nacionales e internacionales, su voz y su presencia escénica han dejado huella en los amantes de la salsa y la música tropical.
+      </p>
+      <p class="bio-text">
+        Al frente de <strong style="color:var(--gold)">Cali Siloco</strong>, dirige una de las orquestas más completas y profesionales de la región, fusionando el rigor musical con la alegría característica del Pacífico colombiano.
+      </p>
+
+      <div class="bio-highlights">
+        <div class="highlight-item">
+          <span class="highlight-icon">🎵</span>
+          <div class="highlight-text">
+            <strong>Orquesta Edgar Leandro</strong>
+            Éxitos: "Pagarás (El Humo del Cigarrillo)", "La Revancha", "Es Tarde Ya"
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">🎶</span>
+          <div class="highlight-text">
+            <strong>Kandex & Su Orquesta ADN</strong>
+            Interpretó "Gracias Amor" del maestro Fernando Tigreros
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">🌟</span>
+          <div class="highlight-text">
+            <strong>Colaboraciones Internacionales</strong>
+            Grabaciones junto a Chamaco Rivera (ex Willie Rosario) y Monareta Salsa · Zun Zun (ex Dan Den, Cuba)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-header">
+    <p class="section-eyebrow">Momentos en Escena</p>
+    <h2 class="section-title">Galería</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="/mnt/user-data/uploads/4.jpeg" alt="Cali Siloco en escena">
+      <div class="gallery-overlay"><span class="gallery-label">Cali Siloco en Vivo</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="/mnt/user-data/uploads/3.jpeg" alt="Funk Darwin">
+      <div class="gallery-overlay"><span class="gallery-label">Funk Darwin</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="/mnt/user-data/uploads/11.jpeg" alt="La Orquesta">
+      <div class="gallery-overlay"><span class="gallery-label">La Orquesta</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="/mnt/user-data/uploads/b.jpeg" alt="Show en vivo">
+      <div class="gallery-overlay"><span class="gallery-label">Sabor Caleño</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÚSICA -->
+<section id="musica">
+  <div class="section-header">
+    <p class="section-eyebrow">Trayectoria Musical</p>
+    <h2 class="section-title">Sus Éxitos</h2>
+  </div>
+  <div class="tracks-grid">
+    <div class="track-card">
+      <span class="track-number">01</span>
+      <p class="track-artist">Edgar Leandro</p>
+      <h3 class="track-title">Pagarás<br><small style="font-size:0.75rem;opacity:0.6">(El Humo del Cigarrillo)</small></h3>
+      <p class="track-desc">Uno de los mayores éxitos de la orquesta Edgar Leandro, con la voz de Funk Darwin.</p>
+    </div>
+    <div class="track-card">
+      <span class="track-number">02</span>
+      <p class="track-artist">Edgar Leandro</p>
+      <h3 class="track-title">La Revancha</h3>
+      <p class="track-desc">Salsa de alto calibre que marcó una generación de bailarines caleños.</p>
+    </div>
+    <div class="track-card">
+      <span class="track-number">03</span>
+      <p class="track-artist">Edgar Leandro</p>
+      <h3 class="track-title">Es Tarde Ya</h3>
+      <p class="track-desc">Interpretación emotiva que demostró la versatilidad vocal de Funk Darwin.</p>
+    </div>
+    <div class="track-card">
+      <span class="track-number">04</span>
+      <p class="track-artist">Kandex & ADN · F. Tigreros</p>
+      <h3 class="track-title">Gracias Amor</h3>
+      <p class="track-desc">Del maestro Fernando Tigreros, interpretada con Kandex y Su Orquesta ADN.</p>
+    </div>
+    <div class="track-card">
+      <span class="track-number">05</span>
+      <p class="track-artist">Chamaco Rivera</p>
+      <h3 class="track-title">Grabación Conjunta</h3>
+      <p class="track-desc">Colaboración con Chamaco Rivera, ex cantante de la legendaria orquesta de Willie Rosario.</p>
+    </div>
+    <div class="track-card">
+      <span class="track-number">06</span>
+      <p class="track-artist">Monareta · Zun Zun</p>
+      <h3 class="track-title">Producción Cuba</h3>
+      <p class="track-desc">Grabación junto al ex cantante de la orquesta Dan Den de Cuba.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <h3>¿Quieres a Cali Siloco en Tu Evento?</h3>
+  <p>Fiestas, eventos corporativos, festivales, shows privados — llevamos el sabor de Cali a donde tú quieras.</p>
+  <a href="https://wa.me/573226281608" target="_blank" rel="noopener" class="btn-gold">📲 Escríbenos por WhatsApp</a>
+</div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-header">
+    <p class="section-eyebrow">Reservas & Contrataciones</p>
+    <h2 class="section-title">Contacto</h2>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h3>📞 Teléfonos</h3>
+
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div class="contact-detail">
+          <p class="contact-label">WhatsApp / Llamada</p>
+          <div class="contact-value">
+            <a href="https://wa.me/573226281608" target="_blank" rel="noopener">+57 322 628 1608</a>
+            <a href="https://wa.me/573183645709" target="_blank" rel="noopener">+57 318 364 5709</a>
+            <a href="https://wa.me/573053511152" target="_blank" rel="noopener">+57 305 351 1152</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail">
+          <p class="contact-label">Correo Electrónico</p>
+          <div class="contact-value">
+            <a href="mailto:lindeloaizacastillo@gmail.com">lindeloaizacastillo@gmail.com</a>
+            <a href="mailto:lindefe3465@gmail.com">lindefe3465@gmail.com</a>
+            <a href="mailto:darw_027@hotmail.com">darw_027@hotmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail">
+          <p class="contact-label">Sede</p>
+          <div class="contact-value" style="color:rgba(245,240,232,0.7);font-size:0.9rem">
+            Cali, Valle del Cauca<br>Colombia 🇨🇴
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-section">
+      <h3>🌐 Redes Sociales</h3>
+      <div class="social-links">
+        <a href="https://www.facebook.com/p/Funk-Darwin-Cantante-100064357591548/" target="_blank" rel="noopener" class="social-link">
+          <div class="social-link-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#1877F2">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="social-link-name">Facebook</span>
+            <span class="social-link-handle">Funk Darwin Cantante</span>
+          </div>
+          <span class="social-link-arrow">→</span>
+        </a>
+
+        <a href="https://www.instagram.com/funk_darwin/" target="_blank" rel="noopener" class="social-link">
+          <div class="social-link-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="url(#ig-grad)">
+              <defs>
+                <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#f09433"/>
+                  <stop offset="25%" style="stop-color:#e6683c"/>
+                  <stop offset="50%" style="stop-color:#dc2743"/>
+                  <stop offset="75%" style="stop-color:#cc2366"/>
+                  <stop offset="100%" style="stop-color:#bc1888"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="social-link-name">Instagram</span>
+            <span class="social-link-handle">@funk_darwin</span>
+          </div>
+          <span class="social-link-arrow">→</span>
+        </a>
+
+        <a href="https://wa.me/573226281608" target="_blank" rel="noopener" class="social-link">
+          <div class="social-link-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#25D366">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="social-link-name">WhatsApp</span>
+            <span class="social-link-handle">Contrataciones directas</span>
+          </div>
+          <span class="social-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="logo-3d">Cali Siloco</div>
+    <p class="logo-sub">Funk Darwin & Su Orquesta</p>
+  </div>
+  <p class="footer-text">
+    © 2025 Cali Siloco · Cali, Valle del Cauca, Colombia 🇨🇴<br>
+    <a href="mailto:lindeloaizacastillo@gmail.com">lindeloaizacastillo@gmail.com</a>
+  </p>
+</footer>
+
+<script>
+  // Partículas
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      animation-duration: ${6 + Math.random() * 10}s;
+      animation-delay: ${Math.random() * 8}s;
+      width: ${1 + Math.random() * 3}px;
+      height: ${1 + Math.random() * 3}px;
+      opacity: ${0.3 + Math.random() * 0.7};
+    `;
+    container.appendChild(p);
+  }
+
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const nav = document.getElementById('nav-links');
+  ham.addEventListener('click', () => nav.classList.toggle('open'));
+
+  function closeMenu() { nav.classList.remove('open'); }
+
+  // Intersection observer para animaciones
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.track-card, .highlight-item, .contact-item, .social-link').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
